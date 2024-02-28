@@ -126,13 +126,13 @@ def generate_launch_description():
     start_gazebo_server_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(pkg_gazebo_ros, 'launch', 'gzserver.launch.py')),
         condition=IfCondition(use_simulator),
-        launch_arguments={'world': world, 'verbose': 'false'}.items()) # Added 'verbose': 'true'
+        launch_arguments={'world': world, 'verbose': 'true'}.items()) # Added 'verbose': 'true'
 
     # Start Gazebo client with verbose output   
     start_gazebo_client_cmd = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(pkg_gazebo_ros, 'launch', 'gzclient.launch.py')),
         condition=IfCondition(PythonExpression([use_simulator, ' and not ', headless])),
-        launch_arguments={'verbose': 'false'}.items()) # Added 'verbose': 'true'
+        launch_arguments={'verbose': 'true'}.items()) # Added 'verbose': 'true'
 
  
     # Launch the robot
@@ -141,6 +141,7 @@ def generate_launch_description():
     executable='spawn_entity.py',
     arguments=['-entity', robot_name_in_model, 
                 '-topic', 'robot_description',
+                '-timeout', '120.0',
                     '-x', spawn_x_val,
                     '-y', spawn_y_val,
                     '-z', spawn_z_val,
