@@ -16,7 +16,7 @@ def generate_launch_description():
     gazebo_models_path = 'models'
     package_name = 'limo_description'
     robot_name_in_model = 'limo_description'
-    rviz_config_file_path = '/home/user/config.rviz'
+    rviz_config_file_path = 'rviz/limo.rviz'
     urdf_file_path = 'urdf/limo_four_diff.xacro'
     # world_file = 'l4rralde_gym.world'
     world_file = 'turtlebot3_tc_office.world'
@@ -169,6 +169,6 @@ def generate_launch_description():
     ld.add_action(spawn_entity_cmd)
     ld.add_action(start_robot_state_publisher_cmd)
     # ld.add_action(start_dummy_sensors)
-    #ld.add_action(start_rviz_cmd)
+    ld.add_action(start_rviz_cmd)
 
     return ld

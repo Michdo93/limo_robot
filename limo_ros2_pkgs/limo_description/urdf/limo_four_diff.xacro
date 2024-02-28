@@ -3,7 +3,6 @@
 <robot name="limo_four_diff" xmlns:xacro="http://ros.org/wiki/xacro">
 
     <xacro:include filename="$(find limo_description)/urdf/limo_xacro.xacro" />
-    <!-- <xacro:include filename="$(find limo_description)/urdf/limo_four_diff_2.gazebo" /> -->
 
     <!-- Variables -->
     <xacro:property name="M_PI" value="3.14159"/>
@@ -18,6 +17,7 @@
     <xacro:property name="wheel_vertical_offset" value="-0.10" />
     <xacro:property name="base_mass" value="2.1557"/>
 
+    
     <xacro:property name="wheel_length" value="0.045" />
     <xacro:property name="wheel_radius" value="0.045" />
   <link name="base_footprint"/>
@@ -49,9 +49,9 @@
         <inertial>
             <origin xyz="0.0 0.0 0.0" />
             <mass value="${base_mass}" />
-            <inertia ixx="0.24" ixy="0" ixz="0" 
-                     iyy="0.96" iyz="0" 
-                     izz="0.96" />
+            <inertia ixx="0.0043832566666666675" ixy="0" ixz="0" 
+                     iyy="0.004832360833333334" iyz="0" 
+                     izz="0.005622784166666667" />
         </inertial>
     </link>
 
@@ -66,7 +66,8 @@
     </xacro:limo_laser>
 
     <xacro:limo_depth_camera parent_prefix="base_link" frame_prefix="depth_camera">
-        <origin xyz="0.084 0 0.3" rpy="0 0 0"/>
+        <!-- <origin xyz="0.084 0 0.3" rpy="0 0 0"/> -->
+        <origin xyz="0.084 0 0.026" rpy="0 0 0"/>
     </xacro:limo_depth_camera>
     
     <xacro:limo_imu parent_prefix="base_link" frame_prefix="imu">
@@ -263,21 +264,38 @@
             <remapping>odom:=/odometry</remapping>
         </ros>
         </plugin> 
-    </gazebo>
-         <gazebo reference="depth_camera_link">
+    </gazebo>    
+
+
+    <link name="camera_depth_optical_frame"/>
+
+    <joint name="camera_depth_optical_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="${-M_PI/2} 0 ${-M_PI/2}" />
+      <parent link="depth_camera_link" />
+      <child link="camera_depth_optical_frame" />
+    </joint>
+
+<!-- Optical frame is the frame in whihc the depth points are publish-->
+<!-- Reference frame is the frame rect to whihc we position teh optical frame-->
+<gazebo reference="depth_camera_link">
           <sensor name="sensor_camera" type="depth">
             <pose>0.0 0.0 0.0 0.0 0.0 0.0</pose>
-            <always_on>0</always_on>
-            <update_rate>1</update_rate>
+            <always_on>1</always_on>
+            <update_rate>10</update_rate>
+            <visualize>1</visualize>
+
             <camera name="limo_camera">
-              <distortion>
-                <k1>0.1</k1>
-                <k2>0.2</k2>
-                <k3>0.3</k3>
-                <p1>0.4</p1>
-                <p2>0.5</p2>
-                <center>0.5 0.5</center>
-              </distortion>
+              <!-- TC:Removed distorsion due to strange artifacts in image renderer-->
+              <!-- <vertical_fov>${90.0*M_PI/260.0}</horizontal_fov> -->
+              <image>
+                <format>R8G8B8</format>
+                <width>400</width>
+                <height>400</height>
+              </image>
+              <clip>
+                <near>0.01</near>
+                <far>10.0</far>
+              </clip>
             </camera>
 
             <plugin name="gazebo_ros_depth_camera_sensor" filename="libgazebo_ros_camera.so">
@@ -291,11 +309,13 @@
                 <argument>limo_camera/points:=limo_camera/camera_points</argument>
               </ros>
               <camera_name>depth_camera_link</camera_name>
-              <frame_name>depth_camera_link</frame_name>
+              <frame_name>camera_depth_optical_frame</frame_name>
               <hack_baseline>0.07</hack_baseline>
               <min_depth>0.001</min_depth>
 
             </plugin>
         </sensor>
-          </gazebo> 
+          </gazebo>
+
+
 </robot>
