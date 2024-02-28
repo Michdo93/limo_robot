@@ -5,8 +5,7 @@ sudo rm -r /home/user/.ros
 
 # Check if the first argument is 'debug'
 if [ "$1" = "debug" ]; then
-    #export ROS2_WS_PATH=/home/user/ros2_ws
-    export ROS2_WS_PATH=/home/kodama/TheConstruct/ros_worspaces/limo_course_ws
+    export ROS2_WS_PATH=/home/user/ros2_ws
 else
     export ROS2_WS_PATH=/home/simulations/ros2_sims_ws
 fi
@@ -15,7 +14,5 @@ fi
 . /usr/share/gazebo/setup.sh
 . ${ROS2_WS_PATH}/install/setup.bash
 
-# export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
-# ros2 daemon stop
-# ros2 daemon start
+export GAZEBO_MODEL_DATABASE_URI=""
 ros2 launch limo_description gazebo_models_diff_mod.launch.py

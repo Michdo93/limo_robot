@@ -10,7 +10,8 @@
             <visual>
                 <origin xyz="0 0 0" rpy="0 0 0" />
                 <geometry>
-                    <mesh filename="file://$(find limo_description)/meshes/limo_optimal_wheels.dae" />
+                    <mesh filename="package://limo_description/meshes/limo_optimal_wheels.dae" />
+                    
                 </geometry>
             </visual>
             <collision>
