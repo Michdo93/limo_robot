@@ -18,7 +18,8 @@
     <xacro:property name="base_mass" value="2.1557"/>
 
     
-    <xacro:property name="wheel_length" value="0.045" />
+    <!-- <xacro:property name="wheel_length" value="0.045" /> -->
+    <xacro:property name="wheel_length" value="0.001" />
     <xacro:property name="wheel_radius" value="0.045" />
   <link name="base_footprint"/>
 
@@ -33,7 +34,7 @@
             <origin xyz="0 0 -0.15" rpy="0 0 1.57" />
             <geometry>
                 <mesh filename="package://limo_description/meshes/limo_optimal.dae" scale="1 1 1"/>
-                
+                <!-- <mesh filename="file://$(find limo_description)/meshes/limo_optimal.dae" scale="1 1 1"/> -->
             </geometry>
         </visual>
         <collision>
@@ -74,21 +75,31 @@
         <origin xyz="0.0 0 -0.1" rpy="0 0 0"/>
     </xacro:limo_imu>
 
-    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="front_left" reflect="1">
+    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="front_left" reflect="1" fixed_on="true">
         <origin xyz="${wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0  0" />
     </xacro:limo_wheel>
 
-    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="front_right" reflect="-1">
+    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="front_right" reflect="-1" fixed_on="true">
         <origin xyz="${wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="${M_PI} 0 0" />
     </xacro:limo_wheel>
 
-    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="rear_left" reflect="1">
+    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="rear_left" reflect="1" fixed_on="true">
         <origin xyz="${-wheelbase/2} ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" />
     </xacro:limo_wheel>
 
-    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="rear_right" reflect="-1">
+    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="rear_right" reflect="-1" fixed_on="true">
         <origin xyz="${-wheelbase/2} ${-track/2} ${wheel_vertical_offset}" rpy="${M_PI} 0 0" />
     </xacro:limo_wheel>
+
+    <!-- Simulation Wheels for better movement -->
+    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="center_left" reflect="1" visual_on="false">
+        <origin xyz="0.0 ${track/2} ${wheel_vertical_offset}" rpy="0 0 0" />
+    </xacro:limo_wheel>
+
+    <xacro:limo_wheel parent_prefix="base_link" wheel_prefix="center_right" reflect="-1" visual_on="false">
+        <origin xyz="0.0 ${-track/2} ${wheel_vertical_offset}" rpy="${M_PI} 0 0" />
+    </xacro:limo_wheel>
+
     
     <gazebo reference="imu_link">
     <gravity>true</gravity>
@@ -203,43 +214,63 @@
     </sensor>
   </gazebo>
     
-    <gazebo reference="front_left_wheel">
+    <gazebo reference="front_left_wheel_link">
+        <mu1>0</mu1>
+        <mu2>0</mu2>
+        <kp>10000000.0</kp>
+        <kd>1.0</kd>
+        <minDepth>0.01</minDepth>
+        <fdir1>1 0 0</fdir1>
+        <maxContacts value="4"/>
+    </gazebo>
+    <gazebo reference="front_right_wheel_link">
+        <mu1>0</mu1>
+        <mu2>0</mu2>
+        <kp>10000000.0</kp>
+        <kd>1.0</kd>
+        <minDepth>0.01</minDepth>
+        <fdir1>1 0 0</fdir1>
+        <maxContacts value="4"/>
+    </gazebo>
+    <gazebo reference="rear_left_wheel_link">
+        <mu1>0</mu1>
+        <mu2>0</mu2>
+        <kp>10000000.0</kp>
+        <kd>1.0</kd>
+        <minDepth>0.01</minDepth>
+        <fdir1>1 0 0</fdir1>
+        <maxContacts value="4"/>
+    </gazebo>
+    <gazebo reference="rear_right_wheel_link">
+        <mu1>0</mu1>
+        <mu2>0</mu2>
+        <kp>10000000.0</kp>
+        <kd>1.0</kd>
+        <minDepth>0.01</minDepth>
+        <fdir1>1 0 0</fdir1>
+        <maxContacts value="4"/>
+    </gazebo>
+
+    <gazebo reference="center_left_wheel_link">
         <mu1>100</mu1>
         <mu2>100</mu2>
         <kp>10000000.0</kp>
         <kd>1.0</kd>
         <minDepth>0.01</minDepth>
         <fdir1>1 0 0</fdir1>
-        <maxContacts value="64"/>
+        <maxContacts value="4"/>
     </gazebo>
-    <gazebo reference="front_right_wheel">
+    <gazebo reference="center_right_wheel_link">
         <mu1>100</mu1>
         <mu2>100</mu2>
         <kp>10000000.0</kp>
         <kd>1.0</kd>
         <minDepth>0.01</minDepth>
         <fdir1>1 0 0</fdir1>
-        <maxContacts value="64"/>
+        <maxContacts value="4"/>
     </gazebo>
-    <gazebo reference="rear_left_wheel">
-        <mu1>100</mu1>
-        <mu2>100</mu2>
-        <kp>10000000.0</kp>
-        <kd>1.0</kd>
-        <minDepth>0.01</minDepth>
-        <fdir1>1 0 0</fdir1>
-        <maxContacts value="64"/>
-    </gazebo>
-    <gazebo reference="rear_right_wheel">
-        <mu1>100</mu1>
-        <mu2>100</mu2>
-        <kp>10000000.0</kp>
-        <kd>1.0</kd>
-        <minDepth>0.01</minDepth>
-        <fdir1>1 0 0</fdir1>
-        <maxContacts value="64"/>
-    </gazebo>
-    <gazebo>
+
+    <!-- <gazebo>
         <plugin name="four_diff_controller" filename="libgazebo_ros_diff_drive.so">
 
         <update_rate>50</update_rate>
@@ -264,7 +295,33 @@
             <remapping>odom:=/odometry</remapping>
         </ros>
         </plugin> 
-    </gazebo>    
+    </gazebo>     -->
+
+
+    <gazebo>
+      <plugin filename="libgazebo_ros_diff_drive.so" name="four_diff_controller">
+        <left_joint>center_left_wheel</left_joint>
+        <right_joint>center_right_wheel</right_joint>
+        <!-- kinematics -->
+        <wheel_separation>0.172</wheel_separation>
+        <wheel_diameter>0.09</wheel_diameter>
+        <!-- limits -->
+        <max_wheel_torque>20</max_wheel_torque>
+        <max_wheel_acceleration>1.0</max_wheel_acceleration>
+        <!-- output -->
+        <publish_odom>true</publish_odom>
+        <publish_odom_tf>true</publish_odom_tf>
+        <publish_wheel_tf>true</publish_wheel_tf>
+        <odometry_topic>odom</odometry_topic>
+        <odometry_frame>odom</odometry_frame>
+        <robot_base_frame>base_footprint</robot_base_frame>
+        <odometry_source>1</odometry_source>
+        <command_topic>cmd_vel</command_topic>
+        <ros>
+            <remapping>odom:=/odometry</remapping>
+        </ros>
+      </plugin>
+    </gazebo>
 
 
     <link name="camera_depth_optical_frame"/>

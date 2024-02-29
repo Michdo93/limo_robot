@@ -8,7 +8,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
- 
+from ament_index_python.packages import get_package_prefix
  
 def generate_launch_description():
  
@@ -147,6 +147,38 @@ def generate_launch_description():
                     '-z', spawn_z_val,
                     '-Y', spawn_yaw_val],
                     output='screen')
+    
+    # We add teh gazebo model path to be able to us ethe package: in XACROS and not the file:
+    # Plugins
+    gazebo_plugins_name = "gazebo_plugins"
+    gazebo_plugins_name_path_install_dir = get_package_prefix(
+        gazebo_plugins_name)
+
+    gazebo_plugins_name = "gazebo_plugins"
+    gazebo_plugins_name_path_install_dir = get_package_prefix(
+        gazebo_plugins_name)
+    
+    description_package_name = "limo_description"
+    install_dir = get_package_prefix(description_package_name)
+
+
+    if 'GAZEBO_MODEL_PATH' in os.environ:
+        os.environ['GAZEBO_MODEL_PATH'] = os.environ['GAZEBO_MODEL_PATH'] + ':' + install_dir + \
+            '/share' + ':' + gazebo_models_path
+    else:
+        os.environ['GAZEBO_MODEL_PATH'] = install_dir + \
+            "/share" + ':' + gazebo_models_path
+
+    if 'GAZEBO_PLUGIN_PATH' in os.environ:
+        os.environ['GAZEBO_PLUGIN_PATH'] = os.environ['GAZEBO_PLUGIN_PATH'] + ':' + install_dir + '/lib' + ':' + \
+            gazebo_plugins_name_path_install_dir + '/lib' + ':'
+    else:
+        os.environ['GAZEBO_PLUGIN_PATH'] = install_dir + '/lib' + ':' + gazebo_plugins_name_path_install_dir + \
+            '/lib' + ':'
+
+    print("GAZEBO MODELS PATH=="+str(os.environ["GAZEBO_MODEL_PATH"]))
+    print("GAZEBO PLUGINS PATH=="+str(os.environ["GAZEBO_PLUGIN_PATH"]))
+
 
     # Create the launch description and populate
     ld = LaunchDescription()
