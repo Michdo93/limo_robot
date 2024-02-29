@@ -173,8 +173,7 @@
         <initial_orientation_as_reference>false</initial_orientation_as_reference>
         <frame_name>imu_link</frame_name>
         <ros>
-          <namespace>/imu</namespace>
-          <remapping>~/out:=data</remapping>
+          <remapping>~/out:=imu</remapping>
         </ros>
       </plugin>
     </sensor>
@@ -318,7 +317,7 @@
         <odometry_source>1</odometry_source>
         <command_topic>cmd_vel</command_topic>
         <ros>
-            <remapping>odom:=/odometry</remapping>
+            <!-- <remapping>odom:=/odometry</remapping> -->
         </ros>
       </plugin>
     </gazebo>
