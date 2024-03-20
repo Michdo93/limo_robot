@@ -38,6 +38,7 @@
                 <child link="${wheel_prefix}_wheel_link"/>
                 <xacro:insert_block name="joint_pose"/>
                 <axis xyz="0 ${reflect*1} 0"/>
+                <limit effort="100.0" velocity="1.0" lower="-3.14" upper="3.14"/>
             </joint>
         </xacro:unless>
 
