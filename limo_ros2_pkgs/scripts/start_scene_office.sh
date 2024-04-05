@@ -5,7 +5,8 @@ sudo rm -r /home/user/.ros
 
 # Check if the first argument is 'debug'
 if [ "$1" = "debug" ]; then
-    export ROS2_WS_PATH=/home/user/ros2_ws
+    # export ROS2_WS_PATH=/home/user/ros2_ws
+    export ROS2_WS_PATH=/home/kodama/TheConstruct/ros_worspaces/limo_basics_ws
 else
     export ROS2_WS_PATH=/home/simulations/ros2_sims_ws
 fi
