@@ -26,6 +26,11 @@ def generate_launch_description():
     gazebo_plugins_name = "gazebo_plugins"
     gazebo_plugins_name_path_install_dir = get_package_prefix(
         gazebo_plugins_name)
+    
+    # Moded ackerman plugins package
+    tc_gazebo_plugins_name = "tc_gazebo_plugins"
+    tc_gazebo_plugins_name_path_install_dir = get_package_prefix(
+        tc_gazebo_plugins_name)
 
     if 'GAZEBO_MODEL_PATH' in os.environ:
         os.environ['GAZEBO_MODEL_PATH'] = os.environ['GAZEBO_MODEL_PATH'] + ':' + install_dir + \
@@ -36,10 +41,10 @@ def generate_launch_description():
 
     if 'GAZEBO_PLUGIN_PATH' in os.environ:
         os.environ['GAZEBO_PLUGIN_PATH'] = os.environ['GAZEBO_PLUGIN_PATH'] + ':' + install_dir + '/lib' + ':' + \
-            gazebo_plugins_name_path_install_dir + '/lib' + ':'
+            gazebo_plugins_name_path_install_dir + '/lib' + ':' + tc_gazebo_plugins_name_path_install_dir + '/lib' + ':'
     else:
         os.environ['GAZEBO_PLUGIN_PATH'] = install_dir + '/lib' + ':' + gazebo_plugins_name_path_install_dir + \
-            '/lib' + ':'
+            '/lib' + ':' + tc_gazebo_plugins_name_path_install_dir + '/lib' + ':'
 
     print("GAZEBO MODELS PATH=="+str(os.environ["GAZEBO_MODEL_PATH"]))
     print("GAZEBO PLUGINS PATH=="+str(os.environ["GAZEBO_PLUGIN_PATH"]))

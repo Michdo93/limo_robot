@@ -132,7 +132,7 @@
 
 
     <gazebo>
-        <plugin name="gazebo_ros_ackermann_drive_$(arg robot_name)" filename="libgazebo_ros_ackermann_drive.so">
+        <plugin name="gazebo_ros_ackermann_drive_$(arg robot_name)" filename="libtc_gazebo_ros_ackermann_drive.so">
 
         <ros>
           <namespace>$(arg robot_name)</namespace>
